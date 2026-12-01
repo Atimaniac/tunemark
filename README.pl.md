@@ -1,0 +1,71 @@
+# Tune Center Benchmark
+
+[English](README.md)
+
+45-sekundowy benchmark grafiki do programu [Tune Center](https://github.com/Atimaniac/tune-center). Kamera leci stałą trasą przez gęsty wąwóz w dżungli, program mierzy czasy klatek, a przebieg kończy się wynikiem punktowym.
+
+Scena jest renderowana w Unreal Engine 5.8 na DirectX 12, z geometrią Nanite i oświetleniem Lumen korzystającym ze sprzętowego ray tracingu.
+
+## Pobieranie
+
+Benchmark zajmuje około 7,7 GB. Wydanie na GitHub nie przyjmuje tak dużego pliku, dlatego paczka jest podzielona na cztery części. Pobierz wszystkie cztery z [najnowszego wydania](../../releases/latest) razem z manifestem `.json`.
+
+Sklej części i rozpakuj. Oba polecenia są wbudowane w Windows:
+
+```bat
+copy /b TuneCenterBenchmark-1.0.tar.001+TuneCenterBenchmark-1.0.tar.002+TuneCenterBenchmark-1.0.tar.003+TuneCenterBenchmark-1.0.tar.004 TuneCenterBenchmark-1.0.tar
+mkdir TuneCenterBenchmark
+tar -xf TuneCenterBenchmark-1.0.tar -C TuneCenterBenchmark
+```
+
+W trakcie rozpakowywania potrzeba około 16 GB wolnego miejsca, potem 8 GB. Manifest zawiera rozmiar i sumę SHA-256 każdej części oraz sklejonego archiwum, jeśli chcesz sprawdzić pobrane pliki.
+
+## Uruchamianie
+
+Uruchom `ElectricDreamsSample.exe`. Przebieg trwa około 80 sekund:
+
+1. ekran ładowania, w czasie którego trasa trafia do pamięci,
+2. 45 sekund pomiaru, z bieżącymi liczbami przy dolnej krawędzi,
+3. ujęcie końcowe z wynikiem, po czym obraz się wygasza i program się zamyka.
+
+Pierwszy przebieg po instalacji i po aktualizacji sterownika grafiki jest wolniejszy, bo sterownik kompiluje w nim shadery. Uruchom benchmark dwa razy i weź drugi wynik.
+
+## Wynik
+
+Wynik jest zapisywany jako JSON, domyślnie w `%LOCALAPPDATA%\ElectricDreamsSample\Saved\TuneBench.json`.
+
+| Pole | Znaczenie |
+|---|---|
+| `score` | (0,75 × średni FPS + 0,25 × 1% low FPS) × 100 |
+| `fps_avg` | średnia liczba klatek na sekundę z 45 sekund pomiaru |
+| `fps_low_1`, `fps_low_01` | liczba klatek na sekundę dla najwolniejszego 1% i 0,1% klatek |
+| `frame_ms_best`, `frame_ms_worst` | najkrótsza i najdłuższa klatka |
+| `stalls_at_s_ms` | każda klatka dłuższa niż 0,25 s wraz z sekundą przebiegu, w której wystąpiła |
+| `width`, `height`, `scale`, `quality`, `ray_tracing` | ustawienia użyte w przebiegu |
+| `gpu` | nazwa karty graficznej |
+
+Najwolniejszy 1% klatek stanowi ćwierć wyniku, więc przebieg z przycięciami dostaje mniej punktów niż płynny o tej samej średniej.
+
+## Opcje
+
+| Argument | Działanie | Domyślnie |
+|---|---|---|
+| `-TCBenchOut=<plik>` | miejsce zapisu wyniku | jak wyżej |
+| `-TCBenchRT=<0\|1>` | sprzętowy ray tracing oświetlenia | 1 |
+| `-TCBenchQuality=<0..4>` | poziom jakości, 3 to Epic | 3 |
+| `-TCBenchScale=<procent>` | rozdzielczość renderowania jako procent okna | 100 |
+| `-ResX=<n> -ResY=<n>` | rozdzielczość | rozdzielczość pulpitu |
+| `-windowed` | uruchomienie w oknie | pełny ekran |
+
+Wyniki są porównywalne tylko między przebiegami z tymi samymi ustawieniami.
+
+## Uwagi
+
+- Benchmark powstał i był mierzony na karcie GeForce RTX 5070 z 12 GB pamięci. Nie był testowany na kartach bez sprzętowego ray tracingu.
+- Paczka to gotowa wersja programu. Nie zawiera edytowalnego projektu ani zasobów źródłowych.
+
+## Informacje prawne
+
+Tune Center Benchmark uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
+
+Scena jest zbudowana z zasobów licencjonowanych przez Fab na licencji standardowej Fab. Stanowią one część tego benchmarku i nie wolno ich z niego wyodrębniać ani rozpowszechniać osobno.
