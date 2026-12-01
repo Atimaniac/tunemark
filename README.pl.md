@@ -1,4 +1,4 @@
-# Tune Center Benchmark
+# TuneMark
 
 [English](README.md)
 
@@ -8,21 +8,21 @@ Scena jest renderowana w Unreal Engine 5.8 na DirectX 12, z geometrią Nanite i 
 
 ## Pobieranie
 
-Benchmark zajmuje około 7,7 GB. Wydanie na GitHub nie przyjmuje tak dużego pliku, dlatego paczka jest podzielona na cztery części. Pobierz wszystkie cztery z [najnowszego wydania](../../releases/latest) razem z manifestem `.json`.
+Benchmark zajmuje około 7,7 GB. Wydanie na GitHub nie przyjmuje tak dużego pliku, dlatego paczka jest podzielona na cztery części. Pobierz wszystkie cztery z [najnowszego wydania](../../releases/latest) razem z manifestem `tunemark.json`.
 
 Sklej części i rozpakuj. Oba polecenia są wbudowane w Windows:
 
 ```bat
-copy /b TuneCenterBenchmark-1.0.tar.001+TuneCenterBenchmark-1.0.tar.002+TuneCenterBenchmark-1.0.tar.003+TuneCenterBenchmark-1.0.tar.004 TuneCenterBenchmark-1.0.tar
-mkdir TuneCenterBenchmark
-tar -xf TuneCenterBenchmark-1.0.tar -C TuneCenterBenchmark
+copy /b TuneMark-1.0.tar.001+TuneMark-1.0.tar.002+TuneMark-1.0.tar.003+TuneMark-1.0.tar.004 TuneMark-1.0.tar
+mkdir TuneMark
+tar -xf TuneMark-1.0.tar -C TuneMark
 ```
 
 W trakcie rozpakowywania potrzeba około 16 GB wolnego miejsca, potem 8 GB. Manifest zawiera rozmiar i sumę SHA-256 każdej części oraz sklejonego archiwum, jeśli chcesz sprawdzić pobrane pliki.
 
 ## Uruchamianie
 
-Uruchom `ElectricDreamsSample.exe`. Przebieg trwa około 80 sekund:
+Uruchom `TuneMark.exe`. Przebieg trwa około 80 sekund:
 
 1. ekran ładowania, w czasie którego trasa trafia do pamięci,
 2. 45 sekund pomiaru, z bieżącymi liczbami przy dolnej krawędzi,
@@ -32,7 +32,7 @@ Pierwszy przebieg po instalacji i po aktualizacji sterownika grafiki jest wolnie
 
 ## Wynik
 
-Wynik jest zapisywany jako JSON, domyślnie w `%LOCALAPPDATA%\ElectricDreamsSample\Saved\TuneBench.json`.
+Wynik jest zapisywany jako JSON, domyślnie w `%LOCALAPPDATA%\TuneMark\Saved\TuneMark.json`.
 
 | Pole | Znaczenie |
 |---|---|
@@ -50,7 +50,7 @@ Najwolniejszy 1% klatek stanowi ćwierć wyniku, więc przebieg z przycięciami 
 
 | Argument | Działanie | Domyślnie |
 |---|---|---|
-| `-TCBenchOut=<plik>` | miejsce zapisu wyniku | jak wyżej |
+| `-TuneCenterResult=<plik>` | miejsce zapisu wyniku | jak wyżej |
 | `-TCBenchRT=<0\|1>` | sprzętowy ray tracing oświetlenia | 1 |
 | `-TCBenchQuality=<0..4>` | poziom jakości, 3 to Epic | 3 |
 | `-TCBenchScale=<procent>` | rozdzielczość renderowania jako procent okna | 100 |
@@ -66,6 +66,6 @@ Wyniki są porównywalne tylko między przebiegami z tymi samymi ustawieniami.
 
 ## Informacje prawne
 
-Tune Center Benchmark uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
+TuneMark uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
 
 Scena jest zbudowana z zasobów licencjonowanych przez Fab na licencji standardowej Fab. Stanowią one część tego benchmarku i nie wolno ich z niego wyodrębniać ani rozpowszechniać osobno.

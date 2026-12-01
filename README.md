@@ -1,4 +1,4 @@
-# Tune Center Benchmark
+# TuneMark
 
 [Polski](README.pl.md)
 
@@ -8,21 +8,21 @@ The scene is rendered with Unreal Engine 5.8 on DirectX 12, with Nanite geometry
 
 ## Download
 
-The benchmark is about 7.7 GB. A GitHub release cannot hold a file that large, so it is split into four parts. Get all four from the [latest release](../../releases/latest), together with the `.json` manifest.
+The benchmark is about 7.7 GB. A GitHub release cannot hold a file that large, so it is split into four parts. Get all four from the [latest release](../../releases/latest), together with the `tunemark.json` manifest.
 
 Put the parts back together and unpack them. Both commands are part of Windows:
 
 ```bat
-copy /b TuneCenterBenchmark-1.0.tar.001+TuneCenterBenchmark-1.0.tar.002+TuneCenterBenchmark-1.0.tar.003+TuneCenterBenchmark-1.0.tar.004 TuneCenterBenchmark-1.0.tar
-mkdir TuneCenterBenchmark
-tar -xf TuneCenterBenchmark-1.0.tar -C TuneCenterBenchmark
+copy /b TuneMark-1.0.tar.001+TuneMark-1.0.tar.002+TuneMark-1.0.tar.003+TuneMark-1.0.tar.004 TuneMark-1.0.tar
+mkdir TuneMark
+tar -xf TuneMark-1.0.tar -C TuneMark
 ```
 
 You need about 16 GB free while unpacking and 8 GB afterwards. The manifest lists the size and the SHA-256 of every part and of the joined archive, if you want to check the download.
 
 ## Running
 
-Start `ElectricDreamsSample.exe`. A run takes about 80 seconds:
+Start `TuneMark.exe`. A run takes about 80 seconds:
 
 1. a loading screen while the route is brought into memory,
 2. 45 seconds of measuring, with the live numbers along the bottom edge,
@@ -32,7 +32,7 @@ The first run after installing, and after a graphics driver update, is slower: t
 
 ## Result
 
-The result is written as JSON. By default it goes to `%LOCALAPPDATA%\ElectricDreamsSample\Saved\TuneBench.json`.
+The result is written as JSON. By default it goes to `%LOCALAPPDATA%\TuneMark\Saved\TuneMark.json`.
 
 | Field | Meaning |
 |---|---|
@@ -50,7 +50,7 @@ The slowest 1% counts for a quarter of the score, so a run that stutters scores 
 
 | Argument | Effect | Default |
 |---|---|---|
-| `-TCBenchOut=<file>` | where the result is written | see above |
+| `-TuneCenterResult=<file>` | where the result is written | see above |
 | `-TCBenchRT=<0\|1>` | hardware ray tracing for lighting | 1 |
 | `-TCBenchQuality=<0..4>` | quality level, 3 is Epic | 3 |
 | `-TCBenchScale=<percent>` | rendering resolution as a percentage of the window | 100 |
@@ -66,6 +66,6 @@ Scores are comparable only between runs with the same settings.
 
 ## Notices
 
-Tune Center Benchmark uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
+TuneMark uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
 
 The scene is built from assets licensed through Fab under the Fab Standard License. They are part of this benchmark and may not be taken out of it or redistributed on their own.
