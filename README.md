@@ -13,9 +13,9 @@ The benchmark is about 7.7 GB. A GitHub release cannot hold a file that large, s
 Put the parts back together and unpack them. Both commands are part of Windows:
 
 ```bat
-copy /b TuneMark-1.0.tar.001+TuneMark-1.0.tar.002+TuneMark-1.0.tar.003+TuneMark-1.0.tar.004 TuneMark-1.0.tar
+copy /b TuneMark-1.1.tar.001+TuneMark-1.1.tar.002+TuneMark-1.1.tar.003+TuneMark-1.1.tar.004 TuneMark-1.1.tar
 mkdir TuneMark
-tar -xf TuneMark-1.0.tar -C TuneMark
+tar -xf TuneMark-1.1.tar -C TuneMark
 ```
 
 You need about 16 GB free while unpacking and 8 GB afterwards. The manifest lists the size and the SHA-256 of every part and of the joined archive, if you want to check the download.
@@ -41,10 +41,19 @@ The result is written as JSON. By default it goes to `%LOCALAPPDATA%\TuneMark\Sa
 | `fps_low_1`, `fps_low_01` | frame rate of the slowest 1% and 0.1% of frames |
 | `frame_ms_best`, `frame_ms_worst` | shortest and longest frame |
 | `stalls_at_s_ms` | every frame longer than 0.25 s, with the second of the run it fell in |
-| `width`, `height`, `scale`, `quality`, `ray_tracing` | the settings the run used |
+| `width`, `height`, `scale`, `quality` | the settings the run used |
+| `ray_tracing` | whether the lighting really used hardware ray tracing in this run |
+| `ray_tracing_supported` | whether hardware ray tracing is available on this machine |
 | `gpu` | name of the graphics card |
+| `benchmark` | version of TuneMark that produced the result |
 
 The slowest 1% counts for a quarter of the score, so a run that stutters scores below a smooth one with the same average.
+
+## Ray tracing
+
+By default the lighting uses hardware ray tracing. On a card or a driver without it, TuneMark falls back to software lighting on its own and marks the result with `ray_tracing: false`. `-TCBenchRT=0` asks for software lighting on any card.
+
+The two are different workloads and their scores must not be compared. Software lighting is not the lighter one: on a GeForce RTX 5070 it scores about 2650 points against about 3650 with ray tracing.
 
 ## Options
 
@@ -61,7 +70,7 @@ Scores are comparable only between runs with the same settings.
 
 ## Notes
 
-- Developed and measured on a GeForce RTX 5070 with 12 GB. It has not been tested on cards without hardware ray tracing.
+- Developed and measured on a GeForce RTX 5070 with 12 GB. Running without ray tracing was tested only by switching it off in the engine, not on a card that lacks it.
 - The package is a finished build. It contains no editable project and no source assets.
 
 ## Notices

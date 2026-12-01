@@ -13,9 +13,9 @@ Benchmark zajmuje około 7,7 GB. Wydanie na GitHub nie przyjmuje tak dużego pli
 Sklej części i rozpakuj. Oba polecenia są wbudowane w Windows:
 
 ```bat
-copy /b TuneMark-1.0.tar.001+TuneMark-1.0.tar.002+TuneMark-1.0.tar.003+TuneMark-1.0.tar.004 TuneMark-1.0.tar
+copy /b TuneMark-1.1.tar.001+TuneMark-1.1.tar.002+TuneMark-1.1.tar.003+TuneMark-1.1.tar.004 TuneMark-1.1.tar
 mkdir TuneMark
-tar -xf TuneMark-1.0.tar -C TuneMark
+tar -xf TuneMark-1.1.tar -C TuneMark
 ```
 
 W trakcie rozpakowywania potrzeba około 16 GB wolnego miejsca, potem 8 GB. Manifest zawiera rozmiar i sumę SHA-256 każdej części oraz sklejonego archiwum, jeśli chcesz sprawdzić pobrane pliki.
@@ -41,10 +41,19 @@ Wynik jest zapisywany jako JSON, domyślnie w `%LOCALAPPDATA%\TuneMark\Saved\Tun
 | `fps_low_1`, `fps_low_01` | liczba klatek na sekundę dla najwolniejszego 1% i 0,1% klatek |
 | `frame_ms_best`, `frame_ms_worst` | najkrótsza i najdłuższa klatka |
 | `stalls_at_s_ms` | każda klatka dłuższa niż 0,25 s wraz z sekundą przebiegu, w której wystąpiła |
-| `width`, `height`, `scale`, `quality`, `ray_tracing` | ustawienia użyte w przebiegu |
+| `width`, `height`, `scale`, `quality` | ustawienia użyte w przebiegu |
+| `ray_tracing` | czy oświetlenie faktycznie korzystało ze sprzętowego ray tracingu w tym przebiegu |
+| `ray_tracing_supported` | czy sprzętowy ray tracing jest dostępny na tym komputerze |
 | `gpu` | nazwa karty graficznej |
+| `benchmark` | wersja TuneMark, która wygenerowała wynik |
 
 Najwolniejszy 1% klatek stanowi ćwierć wyniku, więc przebieg z przycięciami dostaje mniej punktów niż płynny o tej samej średniej.
+
+## Ray tracing
+
+Domyślnie oświetlenie korzysta ze sprzętowego ray tracingu. Na karcie lub sterowniku bez niego TuneMark sam przechodzi na oświetlenie programowe i oznacza wynik polem `ray_tracing: false`. Argument `-TCBenchRT=0` wymusza oświetlenie programowe na dowolnej karcie.
+
+To dwa różne obciążenia i ich wyników nie wolno ze sobą porównywać. Oświetlenie programowe nie jest tym lżejszym: na GeForce RTX 5070 daje około 2650 punktów wobec około 3650 z ray tracingiem.
 
 ## Opcje
 
@@ -61,7 +70,7 @@ Wyniki są porównywalne tylko między przebiegami z tymi samymi ustawieniami.
 
 ## Uwagi
 
-- Benchmark powstał i był mierzony na karcie GeForce RTX 5070 z 12 GB pamięci. Nie był testowany na kartach bez sprzętowego ray tracingu.
+- Benchmark powstał i był mierzony na karcie GeForce RTX 5070 z 12 GB pamięci. Działanie bez ray tracingu było sprawdzane tylko przez wyłączenie go w silniku, nie na karcie, która go nie ma.
 - Paczka to gotowa wersja programu. Nie zawiera edytowalnego projektu ani zasobów źródłowych.
 
 ## Informacje prawne
