@@ -68,6 +68,10 @@ The two are different workloads and their scores must not be compared. Software 
 
 Scores are comparable only between runs with the same settings.
 
+## Source
+
+The code written for TuneMark is in [`source/`](source/), with the steps to build it in [`source/BUILDING.md`](source/BUILDING.md). The scene it runs in is not part of this repository.
+
 ## Notes
 
 - Developed and measured on a GeForce RTX 5070 with 12 GB. Running without ray tracing was tested only by switching it off in the engine, not on a card that lacks it.

@@ -68,6 +68,10 @@ To dwa różne obciążenia i ich wyników nie wolno ze sobą porównywać. Ośw
 
 Wyniki są porównywalne tylko między przebiegami z tymi samymi ustawieniami.
 
+## Kod źródłowy
+
+Kod napisany dla TuneMark jest w [`source/`](source/), a kroki budowania w [`source/BUILDING.md`](source/BUILDING.md) (po angielsku). Sama scena, w której działa, nie jest częścią tego repozytorium.
+
 ## Uwagi
 
 - Benchmark powstał i był mierzony na karcie GeForce RTX 5070 z 12 GB pamięci. Działanie bez ray tracingu było sprawdzane tylko przez wyłączenie go w silniku, nie na karcie, która go nie ma.
