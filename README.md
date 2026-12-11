@@ -8,12 +8,12 @@ The scene is rendered with Unreal Engine 5.8 on DirectX 12, with Nanite geometry
 
 ## Download
 
-The benchmark is about 7.7 GB. A GitHub release cannot hold a file that large, so it is split into four parts. Get all four from the [latest release](../../releases/latest), together with the `tunemark.json` manifest.
+The benchmark is about 7.8 GB. A GitHub release cannot hold a file that large, so it is split into five parts. Get all five from the [latest release](../../releases/latest), together with the `tunemark.json` manifest.
 
 Put the parts back together and unpack them. Both commands are part of Windows:
 
 ```bat
-copy /b TuneMark-1.3.tar.001+TuneMark-1.3.tar.002+TuneMark-1.3.tar.003+TuneMark-1.3.tar.004 TuneMark-1.3.tar
+copy /b TuneMark-1.3.tar.001+TuneMark-1.3.tar.002+TuneMark-1.3.tar.003+TuneMark-1.3.tar.004+TuneMark-1.3.tar.005 TuneMark-1.3.tar
 mkdir TuneMark
 tar -xf TuneMark-1.3.tar -C TuneMark
 ```

@@ -8,12 +8,12 @@ Scena jest renderowana w Unreal Engine 5.8 na DirectX 12, z geometrią Nanite i 
 
 ## Pobieranie
 
-Benchmark zajmuje około 7,7 GB. Wydanie na GitHub nie przyjmuje tak dużego pliku, dlatego paczka jest podzielona na cztery części. Pobierz wszystkie cztery z [najnowszego wydania](../../releases/latest) razem z manifestem `tunemark.json`.
+Benchmark zajmuje około 7,8 GB. Wydanie na GitHub nie przyjmuje tak dużego pliku, dlatego paczka jest podzielona na pięć części. Pobierz wszystkie pięć z [najnowszego wydania](../../releases/latest) razem z manifestem `tunemark.json`.
 
 Sklej części i rozpakuj. Oba polecenia są wbudowane w Windows:
 
 ```bat
-copy /b TuneMark-1.3.tar.001+TuneMark-1.3.tar.002+TuneMark-1.3.tar.003+TuneMark-1.3.tar.004 TuneMark-1.3.tar
+copy /b TuneMark-1.3.tar.001+TuneMark-1.3.tar.002+TuneMark-1.3.tar.003+TuneMark-1.3.tar.004+TuneMark-1.3.tar.005 TuneMark-1.3.tar
 mkdir TuneMark
 tar -xf TuneMark-1.3.tar -C TuneMark
 ```
