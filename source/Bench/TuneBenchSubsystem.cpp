@@ -39,6 +39,9 @@
 #include "Widgets/Text/STextBlock.h"
 #include "UnrealClient.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
+#include "Features/IModularFeatures.h"
+#include "Performance/LatencyMarkerModule.h"
+#include "ReflexBlueprint.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTuneBench, Log, All);
 
@@ -58,7 +61,7 @@ namespace
 	// Time the picture takes to dim once measuring is over.
 	constexpr double FadeTime = 2.0;
 	// Written into every result. Raised whenever a change can move the score.
-	const TCHAR* const BenchmarkVersion = TEXT("1.1");
+	const TCHAR* const BenchmarkVersion = TEXT("1.2");
 	// Longest wait before measuring, and how long frames must have been even by then.
 	constexpr double MaxSettle = 60.0;
 	constexpr double CalmTime = 3.0;
@@ -176,6 +179,10 @@ void UTuneBenchSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	{
 		bRayTracing = Value != 0;
 	}
+	if (FParse::Value(Cmd, TEXT("TCBenchReflex="), Value))
+	{
+		Reflex = FMath::Clamp(Value, 0, 2);
+	}
 	if (FParse::Value(Cmd, TEXT("TCBenchQuality="), Value))
 	{
 		Quality = FMath::Clamp(Value, 0, 4);
@@ -242,6 +249,24 @@ void UTuneBenchSubsystem::Begin()
 	bRayTracingSupported = IsRayTracingEnabled();
 	bRayTracing = bRayTracing && bRayTracingSupported;
 	SetVar(TEXT("r.Lumen.HardwareRayTracing"), bRayTracing ? 1 : 0);
+
+	// NVIDIA Reflex. Without -TCBenchReflex the run is what it always was: no low latency mode
+	// and no latency markers. 0 sends only the markers, so latency can be measured from outside
+	// with Reflex off; 1 turns the low latency mode on, 2 adds boost. The result says what really
+	// ran: on a card or a driver without Reflex the mode stays off.
+	bReflexAvailable = UReflexBlueprintLibrary::GetReflexAvailable();
+	UReflexBlueprintLibrary::SetReflexMode(Reflex == 2 ? EReflexMode::EnabledPlusBoost : Reflex == 1 ? EReflexMode::Enabled : EReflexMode::Disabled);
+	for (ILatencyMarkerModule* Markers : IModularFeatures::Get().GetModularFeatureImplementations<ILatencyMarkerModule>(ILatencyMarkerModule::GetModularFeatureName()))
+	{
+		Markers->SetEnabled(Reflex >= 0);
+	}
+	switch (UReflexBlueprintLibrary::GetReflexMode())
+	{
+	case EReflexMode::Enabled: ReflexRan = TEXT("on"); break;
+	case EReflexMode::EnabledPlusBoost: ReflexRan = TEXT("boost"); break;
+	default: ReflexRan = Reflex >= 0 ? TEXT("markers") : TEXT("off"); break;
+	}
+	UE_LOG(LogTuneBench, Display, TEXT("Reflex: asked %d, available %d, ran %s"), Reflex, bReflexAvailable ? 1 : 0, *ReflexRan);
 
 	ULevelSequence* Sequence = LoadObject<ULevelSequence>(nullptr, *SequencePath);
 	if (!Sequence)
@@ -959,6 +984,8 @@ void UTuneBenchSubsystem::Finish()
 	Json += FString::Printf(TEXT("  \"quality\": %d,\n"), Quality);
 	Json += FString::Printf(TEXT("  \"ray_tracing\": %s,\n"), bRayTracing ? TEXT("true") : TEXT("false"));
 	Json += FString::Printf(TEXT("  \"ray_tracing_supported\": %s,\n"), bRayTracingSupported ? TEXT("true") : TEXT("false"));
+	Json += FString::Printf(TEXT("  \"reflex\": \"%s\",\n"), *ReflexRan);
+	Json += FString::Printf(TEXT("  \"reflex_available\": %s,\n"), bReflexAvailable ? TEXT("true") : TEXT("false"));
 	Json += FString::Printf(TEXT("  \"gpu\": \"%s\",\n"), *Escape(GRHIAdapterName));
 	Json += FString::Printf(TEXT("  \"build\": \"%s\",\n"), LexToString(FApp::GetBuildConfiguration()));
 	Json += FString::Printf(TEXT("  \"engine\": \"%s\",\n"), *Escape(FEngineVersion::Current().ToString(EVersionComponent::Patch)));

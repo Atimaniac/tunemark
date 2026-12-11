@@ -150,6 +150,11 @@ private:
 	bool bRayTracing = true;
 	// Whether hardware ray tracing is there at all on this machine in this run.
 	bool bRayTracingSupported = false;
+	// NVIDIA Reflex asked for with -TCBenchReflex (-1: not asked, 0: markers only, 1: on,
+	// 2: on with boost), whether this machine has it, and what really ran.
+	int32 Reflex = -1;
+	bool bReflexAvailable = false;
+	FString ReflexRan = TEXT("off");
 	bool bRange = false;
 	TArray<double> Points;
 	TArray<float> Frames;

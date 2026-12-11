@@ -17,7 +17,8 @@ This folder holds the code written for TuneMark. The scene itself is Epic's free
 |---|---|
 | the `.uproject` and the two `*.Target.cs` files | rename to `TuneMark`, and the target classes to `TuneMarkTarget` / `TuneMarkEditorTarget` |
 | `TuneMark.Target.cs` | `DefaultBuildSettings = BuildSettingsVersion.Latest;` and `IncludeOrderVersion = EngineIncludeOrderVersion.Latest;`, as in the editor target. The old settings cannot share build products with an installed engine, so packaging fails without this. |
-| `ElectricDreamsSample.Build.cs` | add `LevelSequence`, `MovieScene`, `RenderCore`, `Slate`, `SlateCore` to the private dependencies |
+| `ElectricDreamsSample.Build.cs` | add `LevelSequence`, `MovieScene`, `RenderCore`, `Slate`, `SlateCore` and `Reflex` to the private dependencies |
+| the `.uproject` | enable the engine's `Reflex` plugin (`{"Name": "Reflex", "Enabled": true}` in `Plugins`). The code calls it for `-TCBenchReflex`. |
 | `Audio/EDSMixManagerSubsystem.cpp` | call `Super::PostInitialize()` and `Super::OnWorldBeginPlay(InWorld)` at the top of the two overrides. Without them every start logs an engine ensure. |
 | `Config/DefaultEngine.ini` | `GameDefaultMap=/Game/Levels/ElectricDreams_Env.ElectricDreams_Env` |
 | `Config/DefaultGame.ini` | `ProjectName=TuneMark`, and a `[/Script/UnrealEd.ProjectPackagingSettings]` section: Shipping build, pak and IoStore, compressed, `+MapsToCook` for the level above, and `+DirectoriesToAlwaysCook` for `/Game/TuneBench`, `/Game/Custom/Sequences/ElectricDreams_Env` and `/Game/Megascans/3D_Assets/MossyForestBoulder` (the code loads them by name) |

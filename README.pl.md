@@ -13,9 +13,9 @@ Benchmark zajmuje około 7,7 GB. Wydanie na GitHub nie przyjmuje tak dużego pli
 Sklej części i rozpakuj. Oba polecenia są wbudowane w Windows:
 
 ```bat
-copy /b TuneMark-1.1.tar.001+TuneMark-1.1.tar.002+TuneMark-1.1.tar.003+TuneMark-1.1.tar.004 TuneMark-1.1.tar
+copy /b TuneMark-1.2.tar.001+TuneMark-1.2.tar.002+TuneMark-1.2.tar.003+TuneMark-1.2.tar.004 TuneMark-1.2.tar
 mkdir TuneMark
-tar -xf TuneMark-1.1.tar -C TuneMark
+tar -xf TuneMark-1.2.tar -C TuneMark
 ```
 
 W trakcie rozpakowywania potrzeba około 16 GB wolnego miejsca, potem 8 GB. Manifest zawiera rozmiar i sumę SHA-256 każdej części oraz sklejonego archiwum, jeśli chcesz sprawdzić pobrane pliki.
@@ -44,6 +44,8 @@ Wynik jest zapisywany jako JSON, domyślnie w `%LOCALAPPDATA%\TuneMark\Saved\Tun
 | `width`, `height`, `scale`, `quality` | ustawienia użyte w przebiegu |
 | `ray_tracing` | czy oświetlenie faktycznie korzystało ze sprzętowego ray tracingu w tym przebiegu |
 | `ray_tracing_supported` | czy sprzętowy ray tracing jest dostępny na tym komputerze |
+| `reflex` | NVIDIA Reflex w tym przebiegu: `off`, `markers`, `on` albo `boost` (to, co faktycznie działało, a nie to, o co poproszono) |
+| `reflex_available` | czy NVIDIA Reflex jest dostępny na tym komputerze |
 | `gpu` | nazwa karty graficznej |
 | `benchmark` | wersja TuneMark, która wygenerowała wynik |
 
@@ -61,6 +63,7 @@ To dwa różne obciążenia i ich wyników nie wolno ze sobą porównywać. Ośw
 |---|---|---|
 | `-TuneCenterResult=<plik>` | miejsce zapisu wyniku | jak wyżej |
 | `-TCBenchRT=<0\|1>` | sprzętowy ray tracing oświetlenia | 1 |
+| `-TCBenchReflex=<0\|1\|2>` | NVIDIA Reflex: 0 wysyła same znaczniki opóźnienia, 1 włącza tryb niskiego opóźnienia, 2 dodaje boost | brak: bez Reflex i bez znaczników |
 | `-TCBenchQuality=<0..4>` | poziom jakości, 3 to Epic | 3 |
 | `-TCBenchScale=<procent>` | rozdzielczość renderowania jako procent okna | 100 |
 | `-ResX=<n> -ResY=<n>` | rozdzielczość | rozdzielczość pulpitu |
