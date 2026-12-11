@@ -13,9 +13,9 @@ The benchmark is about 7.7 GB. A GitHub release cannot hold a file that large, s
 Put the parts back together and unpack them. Both commands are part of Windows:
 
 ```bat
-copy /b TuneMark-1.2.tar.001+TuneMark-1.2.tar.002+TuneMark-1.2.tar.003+TuneMark-1.2.tar.004 TuneMark-1.2.tar
+copy /b TuneMark-1.3.tar.001+TuneMark-1.3.tar.002+TuneMark-1.3.tar.003+TuneMark-1.3.tar.004 TuneMark-1.3.tar
 mkdir TuneMark
-tar -xf TuneMark-1.2.tar -C TuneMark
+tar -xf TuneMark-1.3.tar -C TuneMark
 ```
 
 You need about 16 GB free while unpacking and 8 GB afterwards. The manifest lists the size and the SHA-256 of every part and of the joined archive, if you want to check the download.
@@ -46,6 +46,7 @@ The result is written as JSON. By default it goes to `%LOCALAPPDATA%\TuneMark\Sa
 | `ray_tracing_supported` | whether hardware ray tracing is available on this machine |
 | `reflex` | NVIDIA Reflex in this run: `off`, `markers`, `on` or `boost` (what really ran, not what was asked for) |
 | `reflex_available` | whether NVIDIA Reflex is available on this machine |
+| `dlss`, `dlss_supported` | whether NVIDIA DLSS ran in this run, and whether this machine has it |
 | `gpu` | name of the graphics card |
 | `benchmark` | version of TuneMark that produced the result |
 
@@ -57,6 +58,10 @@ By default the lighting uses hardware ray tracing. On a card or a driver without
 
 The two are different workloads and their scores must not be compared. Software lighting is not the lighter one: on a GeForce RTX 5070 it scores about 2650 points against about 3650 with ray tracing.
 
+## NVIDIA libraries
+
+The package contains NVIDIA DLSS and Streamline libraries (© NVIDIA Corporation), distributed under the NVIDIA RTX SDK licence. They are used only when a run asks for DLSS or Reflex.
+
 ## Options
 
 | Argument | Effect | Default |
@@ -64,6 +69,7 @@ The two are different workloads and their scores must not be compared. Software 
 | `-TuneCenterResult=<file>` | where the result is written | see above |
 | `-TCBenchRT=<0\|1>` | hardware ray tracing for lighting | 1 |
 | `-TCBenchReflex=<0\|1\|2>` | NVIDIA Reflex: 0 sends only the latency markers, 1 turns the low latency mode on, 2 adds boost | not set: no Reflex, no markers |
+| `-TCBenchDLSS=<0\|1>` | NVIDIA DLSS in place of the engine's own anti-aliasing and upscaling; the rendering resolution is still `-TCBenchScale` (100 is DLAA, 67 the Quality mode, 50 Performance) | 0 |
 | `-TCBenchQuality=<0..4>` | quality level, 3 is Epic | 3 |
 | `-TCBenchScale=<percent>` | rendering resolution as a percentage of the window | 100 |
 | `-ResX=<n> -ResY=<n>` | resolution | desktop resolution |

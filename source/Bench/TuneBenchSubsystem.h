@@ -155,6 +155,10 @@ private:
 	int32 Reflex = -1;
 	bool bReflexAvailable = false;
 	FString ReflexRan = TEXT("off");
+	// NVIDIA DLSS asked for with -TCBenchDLSS=1, and whether this machine has it. After the
+	// run starts bDLSS says what really ran.
+	bool bDLSS = false;
+	bool bDLSSSupported = false;
 	bool bRange = false;
 	TArray<double> Points;
 	TArray<float> Frames;

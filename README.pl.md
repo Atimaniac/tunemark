@@ -13,9 +13,9 @@ Benchmark zajmuje około 7,7 GB. Wydanie na GitHub nie przyjmuje tak dużego pli
 Sklej części i rozpakuj. Oba polecenia są wbudowane w Windows:
 
 ```bat
-copy /b TuneMark-1.2.tar.001+TuneMark-1.2.tar.002+TuneMark-1.2.tar.003+TuneMark-1.2.tar.004 TuneMark-1.2.tar
+copy /b TuneMark-1.3.tar.001+TuneMark-1.3.tar.002+TuneMark-1.3.tar.003+TuneMark-1.3.tar.004 TuneMark-1.3.tar
 mkdir TuneMark
-tar -xf TuneMark-1.2.tar -C TuneMark
+tar -xf TuneMark-1.3.tar -C TuneMark
 ```
 
 W trakcie rozpakowywania potrzeba około 16 GB wolnego miejsca, potem 8 GB. Manifest zawiera rozmiar i sumę SHA-256 każdej części oraz sklejonego archiwum, jeśli chcesz sprawdzić pobrane pliki.
@@ -46,6 +46,7 @@ Wynik jest zapisywany jako JSON, domyślnie w `%LOCALAPPDATA%\TuneMark\Saved\Tun
 | `ray_tracing_supported` | czy sprzętowy ray tracing jest dostępny na tym komputerze |
 | `reflex` | NVIDIA Reflex w tym przebiegu: `off`, `markers`, `on` albo `boost` (to, co faktycznie działało, a nie to, o co poproszono) |
 | `reflex_available` | czy NVIDIA Reflex jest dostępny na tym komputerze |
+| `dlss`, `dlss_supported` | czy w tym przebiegu działał NVIDIA DLSS i czy jest dostępny na tym komputerze |
 | `gpu` | nazwa karty graficznej |
 | `benchmark` | wersja TuneMark, która wygenerowała wynik |
 
@@ -57,6 +58,10 @@ Domyślnie oświetlenie korzysta ze sprzętowego ray tracingu. Na karcie lub ste
 
 To dwa różne obciążenia i ich wyników nie wolno ze sobą porównywać. Oświetlenie programowe nie jest tym lżejszym: na GeForce RTX 5070 daje około 2650 punktów wobec około 3650 z ray tracingiem.
 
+## Biblioteki NVIDIA
+
+Paczka zawiera biblioteki NVIDIA DLSS i Streamline (© NVIDIA Corporation), rozpowszechniane na licencji NVIDIA RTX SDK. Są używane tylko wtedy, gdy przebieg prosi o DLSS albo Reflex.
+
 ## Opcje
 
 | Argument | Działanie | Domyślnie |
@@ -64,6 +69,7 @@ To dwa różne obciążenia i ich wyników nie wolno ze sobą porównywać. Ośw
 | `-TuneCenterResult=<plik>` | miejsce zapisu wyniku | jak wyżej |
 | `-TCBenchRT=<0\|1>` | sprzętowy ray tracing oświetlenia | 1 |
 | `-TCBenchReflex=<0\|1\|2>` | NVIDIA Reflex: 0 wysyła same znaczniki opóźnienia, 1 włącza tryb niskiego opóźnienia, 2 dodaje boost | brak: bez Reflex i bez znaczników |
+| `-TCBenchDLSS=<0\|1>` | NVIDIA DLSS zamiast wygładzania i skalowania silnika; rozdzielczość renderowania dalej ustawia `-TCBenchScale` (100 to DLAA, 67 tryb Quality, 50 Performance) | 0 |
 | `-TCBenchQuality=<0..4>` | poziom jakości, 3 to Epic | 3 |
 | `-TCBenchScale=<procent>` | rozdzielczość renderowania jako procent okna | 100 |
 | `-ResX=<n> -ResY=<n>` | rozdzielczość | rozdzielczość pulpitu |

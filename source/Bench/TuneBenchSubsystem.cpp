@@ -42,6 +42,7 @@
 #include "Features/IModularFeatures.h"
 #include "Performance/LatencyMarkerModule.h"
 #include "ReflexBlueprint.h"
+#include "DLSSLibrary.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTuneBench, Log, All);
 
@@ -61,7 +62,7 @@ namespace
 	// Time the picture takes to dim once measuring is over.
 	constexpr double FadeTime = 2.0;
 	// Written into every result. Raised whenever a change can move the score.
-	const TCHAR* const BenchmarkVersion = TEXT("1.2");
+	const TCHAR* const BenchmarkVersion = TEXT("1.3");
 	// Longest wait before measuring, and how long frames must have been even by then.
 	constexpr double MaxSettle = 60.0;
 	constexpr double CalmTime = 3.0;
@@ -179,6 +180,10 @@ void UTuneBenchSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	{
 		bRayTracing = Value != 0;
 	}
+	if (FParse::Value(Cmd, TEXT("TCBenchDLSS="), Value))
+	{
+		bDLSS = Value != 0;
+	}
 	if (FParse::Value(Cmd, TEXT("TCBenchReflex="), Value))
 	{
 		Reflex = FMath::Clamp(Value, 0, 2);
@@ -254,6 +259,11 @@ void UTuneBenchSubsystem::Begin()
 	// and no latency markers. 0 sends only the markers, so latency can be measured from outside
 	// with Reflex off; 1 turns the low latency mode on, 2 adds boost. The result says what really
 	// ran: on a card or a driver without Reflex the mode stays off.
+	// With the NVIDIA Streamline plugin in the build its Reflex takes the place of the engine's
+	// own; it sends latency markers unless told not to, so they are set here either way.
+	SetVar(TEXT("t.Streamline.Reflex.EnableLatencyMarkers"), Reflex >= 0 ? 1 : 0);
+	SetVar(TEXT("t.Streamline.Reflex.Mode"), FMath::Max(Reflex, 0));
+	SetVar(TEXT("t.Streamline.Reflex.Enable"), Reflex >= 1 ? 1 : 0);
 	bReflexAvailable = UReflexBlueprintLibrary::GetReflexAvailable();
 	UReflexBlueprintLibrary::SetReflexMode(Reflex == 2 ? EReflexMode::EnabledPlusBoost : Reflex == 1 ? EReflexMode::Enabled : EReflexMode::Disabled);
 	for (ILatencyMarkerModule* Markers : IModularFeatures::Get().GetModularFeatureImplementations<ILatencyMarkerModule>(ILatencyMarkerModule::GetModularFeatureName()))
@@ -267,6 +277,14 @@ void UTuneBenchSubsystem::Begin()
 	default: ReflexRan = Reflex >= 0 ? TEXT("markers") : TEXT("off"); break;
 	}
 	UE_LOG(LogTuneBench, Display, TEXT("Reflex: asked %d, available %d, ran %s"), Reflex, bReflexAvailable ? 1 : 0, *ReflexRan);
+
+	// NVIDIA DLSS, only when asked for with -TCBenchDLSS=1. The rendering resolution stays what
+	// -TCBenchScale says: 100 is DLAA, 67 is the Quality mode, 50 Performance. It replaces the
+	// engine's own anti-aliasing and upscaling, so it is a different workload with its own score.
+	bDLSSSupported = UDLSSLibrary::IsDLSSSupported();
+	bDLSS = bDLSS && bDLSSSupported;
+	UDLSSLibrary::EnableDLSS(bDLSS);
+	UE_LOG(LogTuneBench, Display, TEXT("DLSS: supported %d, ran %d"), bDLSSSupported ? 1 : 0, bDLSS ? 1 : 0);
 
 	ULevelSequence* Sequence = LoadObject<ULevelSequence>(nullptr, *SequencePath);
 	if (!Sequence)
@@ -986,6 +1004,8 @@ void UTuneBenchSubsystem::Finish()
 	Json += FString::Printf(TEXT("  \"ray_tracing_supported\": %s,\n"), bRayTracingSupported ? TEXT("true") : TEXT("false"));
 	Json += FString::Printf(TEXT("  \"reflex\": \"%s\",\n"), *ReflexRan);
 	Json += FString::Printf(TEXT("  \"reflex_available\": %s,\n"), bReflexAvailable ? TEXT("true") : TEXT("false"));
+	Json += FString::Printf(TEXT("  \"dlss\": %s,\n"), bDLSS ? TEXT("true") : TEXT("false"));
+	Json += FString::Printf(TEXT("  \"dlss_supported\": %s,\n"), bDLSSSupported ? TEXT("true") : TEXT("false"));
 	Json += FString::Printf(TEXT("  \"gpu\": \"%s\",\n"), *Escape(GRHIAdapterName));
 	Json += FString::Printf(TEXT("  \"build\": \"%s\",\n"), LexToString(FApp::GetBuildConfiguration()));
 	Json += FString::Printf(TEXT("  \"engine\": \"%s\",\n"), *Escape(FEngineVersion::Current().ToString(EVersionComponent::Patch)));
